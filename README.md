@@ -1,6 +1,23 @@
 # redesign
 
+[![Go](https://img.shields.io/badge/Go-1.22-00ADD8?logo=go&logoColor=white)](go.mod)
+[![httprouter](https://img.shields.io/badge/router-julienschmidt%2Fhttprouter-00ADD8)](https://github.com/julienschmidt/httprouter)
+![MySQL](https://img.shields.io/badge/storage-MySQL-4479A1?logo=mysql&logoColor=white)
+[![License](https://img.shields.io/github/license/ffrizzyy/redesign)](./LICENSE)
+
 Go backend for the Redesign Challenge held by GDSC UNSRI, built with a layered architecture — `controller` → `service` → `repository` → `model` — plus CORS middleware and MySQL persistence.
+
+```mermaid
+flowchart LR
+  A["HTTP request"] --> B["router<br/>app/router.go"]
+  B --> C["middleware<br/>CORS"]
+  C --> D["controller<br/>event_controller"]
+  D --> E["service<br/>event_service"]
+  E --> F["repository<br/>event_repo"]
+  F --> G[("MySQL<br/>events table")]
+  D -.-> H["model/web<br/>response DTOs"]
+  E -.-> I["model/domain<br/>Event"]
+```
 
 ## Stack
 
